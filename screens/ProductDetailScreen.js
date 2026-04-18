@@ -12,7 +12,7 @@ const ProductDetailScreen = ({ route }) => {
 
   const fetchProduct = async () => {
     try {
-      const response = await fetch(`http://10.0.2.2:3000/products/${productId}`);
+      const response = await fetch(`https://fakestoreapi.com/products/${productId}`);
       const json = await response.json();
       setProduct(json);
     } catch (error) {

@@ -11,7 +11,7 @@ const CategoryScreen = ({ navigation }) => {
 
   const fetchCategories = async () => {
     try {
-      const response = await fetch('http://10.0.2.2:3000/products/categories');
+      const response = await fetch('https://fakestoreapi.com/products/categories');
       const json = await response.json();
       setCategories(json);
     } catch (error) {
