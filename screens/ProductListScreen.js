@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+ import React, { useState, useEffect } from 'react';
 import { View, Text, FlatList, TouchableOpacity, ActivityIndicator, Image, StyleSheet, ImageBackground } from 'react-native';
 
 const ProductListScreen = ({ navigation, route }) => {
@@ -14,7 +14,6 @@ const ProductListScreen = ({ navigation, route }) => {
     try {
       const response = await fetch(`https://fakestoreapi.com/products/category/${category}`);
       const json = await response.json();
-      console.log(json.image);
       setProducts(json);
     } catch (error) {
       console.error(error);
@@ -48,15 +47,15 @@ const ProductListScreen = ({ navigation, route }) => {
         />
       )}
     </View>
-     </ImageBackground>
+ </ImageBackground>
   );
 };
 
 const styles = StyleSheet.create({
   container: { 
   flex: 1, 
-  padding: 20
- },
+  padding: 20 
+},
   item: { 
   flexDirection: 'row', 
   alignItems: 'center', 
@@ -66,15 +65,14 @@ const styles = StyleSheet.create({
   borderRadius: 8 
 },
   image: { 
-  width: 50,
-  height: 50,
+  width: 50, 
+  height: 50, 
   resizeMode: 'contain', 
   marginRight: 10 
 },
   text: { 
   fontSize: 14, 
-  flex: 1,
-  color: 'white' 
+  flex: 1 
 },
 background: {
    flex: 1,
