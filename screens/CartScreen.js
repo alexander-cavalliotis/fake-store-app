@@ -1,14 +1,46 @@
 import React from 'react';
-import { View, Text, FlatList, TouchableOpacity, StyleSheet, ImageBackground  } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet, ImageBackground, Alert } from 'react-native';
 import { useSelector, useDispatch } from 'react-redux';
-import { increaseQuantity, decreaseQuantity } from '../store/cartSlice';
+import { increaseQuantity, decreaseQuantity, clearCart } from '../store/cartSlice';
+
+const BASE_URL = 'http://10.0.2.2:3000';
 
 const CartScreen = () => {
   const cartItems = useSelector(state => state.cart.items);
+  const { token } = useSelector(state => state.user);
   const dispatch = useDispatch();
 
   const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const totalCost = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+  const handleCheckOut = async () => {
+    try {
+      const items = cartItems.map(item => ({
+        id: item.id,
+        title: item.title,
+        price: item.price,
+        image: item.image,
+        quantity: item.quantity,
+      }));
+      const response = await fetch(`${BASE_URL}/orders/neworder`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+        body: JSON.stringify({ items }),
+      });
+      if (response.ok) {
+        dispatch(clearCart());
+        Alert.alert('Success', 'Order created successfully!');
+      } else {
+        const json = await response.json();
+        Alert.alert('Error', json.message || 'Could not create order');
+      }
+    } catch (error) {
+      Alert.alert('Error', 'Could not connect to server');
+    }
+  };
 
   if (cartItems.length === 0) {
     return (
@@ -53,6 +85,9 @@ const CartScreen = () => {
           </View>
         )}
       />
+      <TouchableOpacity style={styles.checkoutButton} onPress={handleCheckOut}>
+        <Text style={styles.checkoutText}>Check Out</Text>
+      </TouchableOpacity>
     </View>
     </ImageBackground>
   );
@@ -73,15 +108,14 @@ const styles = StyleSheet.create({
   color: 'gray' 
 },
   summary: { 
-  padding: 10,
-  backgroundColor: 'rgba(0, 0, 0, 0.45)', 
+  padding: 10, 
+  backgroundColor: '#f0f0f0', 
   borderRadius: 8, 
   marginBottom: 10 
 },
   summaryText: { 
   fontSize: 16, 
-  fontWeight: 'bold',
-   color: 'white'
+  fontWeight: 'bold' 
 },
   item: { 
   padding: 15, 
@@ -90,28 +124,40 @@ const styles = StyleSheet.create({
   borderRadius: 8 
 },
   title: { 
-  fontSize: 14,
+  fontSize: 14, 
   marginBottom: 10,
-  color: 'white'
+  color: 'white' 
 },
   controls: { 
   flexDirection: 'row', 
   alignItems: 'center' 
 },
   button: { 
-  backgroundColor: 'rgba(0, 0, 0, 0.45)', 
+  backgroundColor: '#0000ff', 
   padding: 8, 
   borderRadius: 5 
 },
   buttonText: { 
-  color: 'white',
+  color: 'white', 
   fontSize: 18, 
-  fontWeight: 'bold'
+  fontWeight: 'bold' 
 },
   quantity: { 
-  fontSize: 18,
+  fontSize: 18, 
   marginHorizontal: 15,
-  color: 'white'   
+  color: 'white'  
+},
+  checkoutButton: { 
+  backgroundColor: 'green', 
+  padding: 15, 
+  borderRadius: 8, 
+  marginTop: 10 
+},
+  checkoutText: { 
+  color: 'white', 
+  textAlign: 'center', 
+  fontSize: 16, 
+  fontWeight: 'bold' 
 },
 background: {
    flex: 1,
@@ -120,4 +166,4 @@ background: {
 },
 });
 
-export default CartScreen; 
+export default CartScreen;

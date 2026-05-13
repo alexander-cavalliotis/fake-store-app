@@ -1,5 +1,5 @@
  import React, { useState, useEffect } from 'react';
-import { View, Text, FlatList, TouchableOpacity, ActivityIndicator, Image, StyleSheet, ImageBackground } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, ImageBackground, ActivityIndicator, Image, StyleSheet } from 'react-native';
 
 const ProductListScreen = ({ navigation, route }) => {
   const [products, setProducts] = useState([]);
@@ -47,7 +47,7 @@ const ProductListScreen = ({ navigation, route }) => {
         />
       )}
     </View>
- </ImageBackground>
+   </ImageBackground>
   );
 };
 
@@ -61,8 +61,8 @@ const styles = StyleSheet.create({
   alignItems: 'center', 
   padding: 10, 
   marginVertical: 8, 
-  backgroundColor: 'rgba(0, 0, 0, 0.45)', 
-  borderRadius: 8 
+  backgroundColor: 'rgba(0, 0, 0, 0.45)',
+  borderRadius: 8
 },
   image: { 
   width: 50, 

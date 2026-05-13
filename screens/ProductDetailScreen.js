@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, Image, ActivityIndicator, StyleSheet, ScrollView, TouchableOpacity, ImageBackground  } from 'react-native';
+import { View, Text, Image, ActivityIndicator, StyleSheet, ScrollView, TouchableOpacity, ImageBackground } from 'react-native';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '../store/cartSlice';
 
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
   flex: 1, 
   padding: 20 
 },
-  content: { 
+  content: {
   alignItems: 'center' 
 },
   image: { 
@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
 },
   price: { 
   fontSize: 22, 
-  color: 'green',
+  color: 'green', 
   marginBottom: 10 
 },
   description: { 
@@ -83,11 +83,11 @@ const styles = StyleSheet.create({
   textAlign: 'center', 
   marginBottom: 20 
 },
-  button: {
- backgroundColor: 'rgba(0, 0, 0, 0.45)', 
- padding: 15,
- borderRadius: 8, 
- width: '100%' 
+  button: { 
+  backgroundColor: 'rgba(0, 0, 0, 0.45)', 
+  padding: 15, 
+  borderRadius: 8, 
+  width: '100%' 
 },
   buttonText: { 
   color: 'white', 

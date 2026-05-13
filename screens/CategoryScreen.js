@@ -1,5 +1,5 @@
  import React, { useState, useEffect } from 'react';
-import { View, Text, FlatList, TouchableOpacity, ActivityIndicator, StyleSheet, ImageBackground  } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, ImageBackground, ActivityIndicator, StyleSheet } from 'react-native';
 
 const CategoryScreen = ({ navigation }) => {
   const [categories, setCategories] = useState([]);
@@ -45,7 +45,7 @@ const CategoryScreen = ({ navigation }) => {
         />
       )}
     </View>
-    </ImageBackground>
+   </ImageBackground>
   );
 };
 
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
   item: { 
   padding: 15, 
   marginVertical: 8, 
-  backgroundColor: 'rgba(0, 0, 0, 0.45)', 
+  backgroundColor: 'rgba(0, 0, 0, 0.45)',
   borderRadius: 8 
 },
   text: { 
